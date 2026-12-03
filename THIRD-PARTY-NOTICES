@@ -1,0 +1,23 @@
+# Third-Party Notices
+
+This project includes or references the following third-party materials.
+
+## qrcode-generator
+
+- File: `assets/js/qrcode-generator.min.js` (vendored, unmodified)
+- License: MIT — Copyright (C) 2009 Kazuhiko Arase
+- Source: https://github.com/kazuhikoarase/qrcode-generator
+- Used to render the QR code for sharing compare links
+
+## unDraw illustrations
+
+- Illustrations in `assets/img/` based on unDraw (https://undraw.co)
+- License: unDraw License — https://undraw.co/license
+- Colors adapted to match this project's palette
+
+## Tool names and logos
+
+Product names, logos, and brands referenced or displayed in this project
+(including in `assets/img/icons/`) are the property of their respective
+owners. Their inclusion is informational only and does not imply
+endorsement or affiliation.
