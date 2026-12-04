@@ -197,6 +197,7 @@ body {
 .site-nav .nav-cta:hover {
   color: #06101f;
 }
+.site-nav .ext-ic { vertical-align: -0.05em; margin-left: 0.2em; opacity: 0.65; }
 
 /* ---- Footer ---- */
 .site-footer {
