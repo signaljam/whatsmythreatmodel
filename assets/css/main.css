@@ -2149,6 +2149,7 @@ main {
 } /* alternate sides */
 .section-split.flip .section-art {
   order: 1;
+  padding-bottom: 1rem;
 }
 .section-art svg,
 .section-art img {
