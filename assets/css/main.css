@@ -376,6 +376,17 @@ h3.brand span {
   margin-bottom: 1.25rem;
 }
 
+/* ---- JavaScript Disabled Notice ---- */
+.noscript-nav {
+  padding: 0.6rem 1.2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  background: var(--bg, #0a0e1a);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.noscript-nav a { color: var(--acc-b); }
+
+
 /* ============================ SECTION 4: Survey =========================== */
 
 /* ---- Card shell ---- */

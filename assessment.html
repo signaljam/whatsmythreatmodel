@@ -15,19 +15,18 @@
 	<link rel="stylesheet" href="assets/css/main.css"> </head>
 
 <body>
+	<noscript>
+		<div class="noscript-note">This site requires JavaScript, but your browser has disabled it.</div>
+		<nav class="noscript-nav">
+			<a href="/">Home</a> · <a href="/threat-model">What is a Threat Model?</a> · <a href="/about">About</a> · <a href="/assessment">Assessment</a>
+		</nav>
+	</noscript>
 	<div id="app">
 		<div class="app-loading">
 			<div class="card welcome">
 				<p class="lede">Loading&hellip;</p>
 			</div>
 		</div>
-		<noscript>
-			<div style="max-width:40rem;margin:4rem auto;padding:2rem;line-height:1.6;text-align:center;">
-				<h1>My Threat Model</h1>
-				<p>This self-assessment runs entirely in your browser and requires JavaScript to be enabled.</p>
-				<p>No data is ever transmitted. Enabling JavaScript here only allows the quiz to run locally on your device.</p>
-			</div>
-		</noscript>
 	</div>
 	<!-- Hidden print report: #print-root stays display:none on screen;
       the @media print block in main.css swaps it in for the whole page. -->
