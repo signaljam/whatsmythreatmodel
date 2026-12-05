@@ -201,11 +201,11 @@ body {
   color: #06101f;
 }
 .site-nav .ext-ic { vertical-align: -0.05em; margin-left: 0.2em; opacity: 0.65; }
-.nav-toggle {
+.nav-toggle, .nav-close {
   display: none;
   background: none;
   border: 0;
-  padding: 0.4rem;
+  padding: 0.5rem;
   color: var(--text);
   cursor: pointer;
 }
@@ -213,11 +213,13 @@ body {
   position: absolute;
   top: 1.2rem;
   right: 1.2rem;
-  background: none;
-  border: 0;
-  padding: 0.5rem;
-  color: var(--text);
-  cursor: pointer;
+}
+html.nav-locked, body.nav-locked { overflow: hidden; }
+.site-nav.closing {
+  animation: nav-out 0.25s ease forwards;
+}
+@keyframes nav-out {
+  to { opacity: 0; }
 }
 
 /* ---- Footer ---- */
@@ -2107,11 +2109,13 @@ main {
 /* flat variant: card-free, bordered top */
 .section-flat {
   margin-top: 3.5rem;
-  padding: 2.5rem 0 1rem;
   border-top: 1px solid var(--border);
 }
 .section-flat h2 {
   font-size: 1.7rem;
+}
+.section-flat.no-rule {
+  border-top: none;
 }
 
 .tm-rule {
@@ -2156,7 +2160,7 @@ main {
 }
 
 /* People comparison (Naomi, Tariq, and Yara) */
-.people-st {
+.people-stage {
   position: relative;
 }
 .people-head {
@@ -2286,13 +2290,13 @@ main {
   height: 2.8rem;
   border-radius: 50%;
   border: 1px solid var(--border-strong);
-  background: var(--grad); /* brand gradient */
-  color: #06101f; /* dark glyph, like your CTAs */
+  background: var(--grad);
+  color: #06101f;
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45); /* lift off the page */
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
 }
 .swipe-next {
   right: 0.75rem;
@@ -2953,6 +2957,7 @@ main {
   .recs-chev {
     animation: none;
   }
+  .site-nav.open > * { animation: none; }
 }
 
 /* ====================== SECTION 8: Print / PDF export ===================== */
@@ -3033,7 +3038,7 @@ main {
 
 /* ---- Tablet/mobile: layout stacking ---- */
 @media (max-width: 48rem) {
-  .nav-toggle { display: block; }
+  .nav-toggle, .nav-close { display: block; }
   .site-nav {
     display: none;
     position: fixed;
@@ -3048,6 +3053,25 @@ main {
   .site-nav.open { display: flex; }
   .site-nav a { font-size: 1.35rem; }
   .site-nav .nav-cta { margin-top: 1rem; font-size: 1.1rem; }
+  .site-nav.open > * {
+    animation: nav-item-in 0.5s ease both;
+  }
+  .site-nav.open > *:nth-child(2) { animation-delay: 0.05s; }
+  .site-nav.open > *:nth-child(3) { animation-delay: 0.10s; }
+  .site-nav.open > *:nth-child(4) { animation-delay: 0.15s; }
+  .site-nav.open > *:nth-child(5) { animation-delay: 0.20s; }
+  @keyframes nav-item-in {
+    from {
+      opacity: 0;
+      filter: blur(5px);
+      transform: translateY(0.8rem);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+      transform: none;
+    }
+  }
   .footer-nav {
     gap: 1rem;
   }
@@ -3099,7 +3123,7 @@ main {
     padding-left: 0;
     padding-inline: 1.5rem; /* breathing room at slide edges */
   }
-
+  .person-model { margin-top: 1.2rem; }
   .person + .person::before {
     content: none;
   }

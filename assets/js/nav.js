@@ -3,15 +3,23 @@ const nt = document.querySelector('.nav-toggle');
 const nav = document.getElementById('sitenav');
 
 function closeNav() {
-  nav?.classList.remove('open');
-  nt?.setAttribute('aria-expanded', 'false');
-  nt?.setAttribute('aria-label', 'Open menu');
+  if (!nav?.classList.contains('open')) return;
+  nav.classList.add('closing');
+  setTimeout(() => {
+    nav.classList.remove('open', 'closing');
+    nt?.setAttribute('aria-expanded', 'false');
+    nt?.setAttribute('aria-label', 'Open menu');
+    document.documentElement.classList.remove('nav-locked');
+    document.body.classList.remove('nav-locked');
+  }, 260);
 }
 
 nt?.addEventListener('click', () => {
   const open = nav.classList.toggle('open');
   nt.setAttribute('aria-expanded', open);
   nt.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  document.documentElement.classList.toggle('nav-locked', open);
+  document.body.classList.toggle('nav-locked', open);
 });
 
 document.querySelector('.nav-close')?.addEventListener('click', closeNav);
