@@ -152,7 +152,7 @@ body {
   padding: 1.5rem 2rem;
 }
 .site-header .site-brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.65rem;
   text-decoration: none;
@@ -160,6 +160,7 @@ body {
   font-weight: 800;
   letter-spacing: -0.02em;
   font-size: 1.35rem;
+  white-space: nowrap;
 }
 .site-header .site-brand:hover {
   color: var(--acc-b);
@@ -198,6 +199,14 @@ body {
   color: #06101f;
 }
 .site-nav .ext-ic { vertical-align: -0.05em; margin-left: 0.2em; opacity: 0.65; }
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 0.4rem;
+  color: var(--text);
+  cursor: pointer;
+}
 
 /* ---- Footer ---- */
 .site-footer {
@@ -3001,20 +3010,34 @@ main {
 
 /* ---- Narrow: header + minis ---- */
 @media (max-width: 40rem) {
-  .site-header {
-    padding: 1rem 1.1rem;
-  }
-  .cards-3 {
-    grid-template-columns: 1fr;
-  }
+  .site-header { padding: 1rem 1.1rem; }
+  .site-header .site-brand { font-size: 1.2rem; gap: 0.45rem; }
+  .site-header .logo { width: 3rem; height: 3rem; }
+  .site-nav { gap: 0.9rem; }
+  .site-nav a { font-size: 0.85rem; }
+  .site-nav .nav-cta { padding: 0.45rem 0.9rem; }
+  .cards-3 { grid-template-columns: 1fr; }
 }
 
 /* ---- Tablet/mobile: layout stacking ---- */
 @media (max-width: 48rem) {
-  /* header: CTA-only on small screens */
-  .site-nav a:not(.nav-cta) {
+  .nav-toggle { display: block; }
+  .site-nav {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0.5rem 1.1rem 1rem;
+    background: var(--bg, #0a0e1a);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
   }
+  .site-nav.open { display: flex; }
+  .site-nav a { padding: 0.7rem 0; width: 100%; }
+  .site-nav .nav-cta { margin-top: 0.5rem; }
   .footer-nav {
     gap: 1rem;
   }
