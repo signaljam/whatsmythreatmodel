@@ -2007,7 +2007,7 @@ h3.brand span {
 main {
   max-width: 75rem;
   margin: 0 auto;
-  padding: 3rem 1.75rem 3rem;
+  padding: 1.5rem 1.75rem 1.5rem;
 }
 
 .hero-top h1.brand {
@@ -2132,7 +2132,6 @@ main {
   grid-template-columns: 1.1fr 1fr;
   gap: 3rem;
   align-items: center;
-  margin-top: 5rem;
 }
 .section-split.flip .section-copy {
   order: 2;
