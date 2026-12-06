@@ -192,7 +192,7 @@ body {
   transition: color 0.15s ease;
 }
 .site-nav a:hover {
-  color: var(--acc-a);
+  color: var(--acc-b);
 }
 .site-nav a[aria-current="page"] {
   color: var(--acc-b);
