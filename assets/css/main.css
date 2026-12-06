@@ -143,8 +143,14 @@ body {
 
 /* ---- Header ---- */
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0; left: 0; right: 0;
   z-index: 10;
+  background: rgba(10,14,26,0.25);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.site-header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -180,7 +186,7 @@ body {
 }
 .site-nav a {
   text-decoration: none;
-  color: var(--muted);
+  color: var(--text);
   font-weight: 600;
   font-size: 0.95rem;
   transition: color 0.15s ease;
@@ -2149,7 +2155,6 @@ main {
 } /* alternate sides */
 .section-split.flip .section-art {
   order: 1;
-  padding-bottom: 1rem;
 }
 .section-art svg,
 .section-art img {
@@ -2159,6 +2164,7 @@ main {
   overflow: visible;
   max-width: 340px;
   margin-inline: auto;
+  padding-top: 4rem;
 }
 
 /* size ladder for section illustrations */
@@ -3038,7 +3044,7 @@ main {
 
 /* ---- Narrow: header + minis ---- */
 @media (max-width: 40rem) {
-  .site-header { padding: 1rem 1.1rem; }
+  .site-header { padding: 1rem 1.1rem; position: sticky; top: 0; z-index: 10; }
   .site-header .site-brand { font-size: 1.2rem; gap: 0.45rem; }
   .site-header .logo { width: 3rem; height: 3rem; }
   .site-nav { gap: 0.9rem; }
