@@ -18,7 +18,7 @@
   const CORE_TOTAL = CATS.reduce((n, c) => n + c.cores.length, 0);
   const TIER_WORDS = { relaxed: 'Relaxed', moderate: 'Moderate', strict: 'Strict' };
   const SHORT = {
-    physical: 'Physical', digital: 'Digital', communications: 'Messages',
+    physical: 'Physical', digital: 'Digital', communications: 'Communications',
     financial: 'Financial', brokers: 'Brokers', gov: 'Government',
     health: 'Health', social: 'Social'
   };

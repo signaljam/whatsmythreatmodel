@@ -54,7 +54,8 @@ var MTM_DATA = (() => {
         id: 'journalist',
         text: 'I report on or expose wrongdoing by governments, corporations, or powerful people.',
         riskFloor: 'strict',
-        advice: 'Journalists and whistleblowers routinely face extraordinary pressure when reporting on powerful entities and events. In March 2026, Reporters Without Borders published an article detailing various pressure campaigns against journalists and their loved ones. As a result, not only are you at risk, but the people around you are, too. For starters, insist on using secure channels of communication with sources and journalists. This policy would be wise to extend to your friends and family as much as possible. When storing sensitive material, do so with caution and redundancy at every stage. Some tools and techniques to consider include but are not limited to: hidden, encrypted volumes (like VeraCrypt); anonymous cell service, and your phone left behind or kept in a quality faraday bag; a security- and privacy-first mobile operating system like GrapheneOS; end-to-end encrypted communications services (open source and limited metadata collection); hardware keys and strong forms of second factor authentication; and much more. It would also be wise to have legal counsel nearby for planning out high-risk scenarios and contingencies.'
+        advice: 'Journalists and whistleblowers routinely face extraordinary pressure when reporting on powerful entities and events. In March 2026, Reporters Without Borders published an article detailing various pressure campaigns against journalists and their loved ones. As a result, not only are you at risk, but the people around you are, too. For starters, insist on using secure channels of communication with sources and journalists. This policy would be wise to extend to your friends and family as much as possible. When storing sensitive material, do so with caution and redundancy at every stage. Some tools and techniques to consider include but are not limited to: hidden, encrypted volumes (like VeraCrypt); anonymous cell service, and your phone left behind or kept in a quality faraday bag; a security- and privacy-first mobile operating system like GrapheneOS; end-to-end encrypted communications services (open source and limited metadata collection); hardware keys and strong forms of second factor authentication; and much more. It would also be wise to have legal counsel nearby for planning out high-risk scenarios and contingencies.',
+        action: 'Encrypt sensitive files before storing or sharing them.'
       },
       {
         id: 'public_figure',
@@ -204,7 +205,7 @@ var MTM_DATA = (() => {
           id: 'communications_abuse',
           text: '...keep my phone number and email address from being used to spam, harass, or find me.',
           adviceTitle: 'Protecting your phone number and email address...',
-          advice: 'Compartmentalize your digital identity by using unique identifiers wisely. For instance, don’t reuse usernames across platforms, and use different email aliases for everything. When you must reuse an identifier (like a phone number), consider “grouping” it with other appropriate use cases. For example: if you have three phone numbers at your disposal, one might be reserved for family and friends, another for your employer and work contacts, and the third for all medical providers. The more you compartmentalize and fragment your identity, the more difficult it is to string all the pieces back together to find you.'
+          advice: 'Compartmentalize your digital identity by using unique identifiers wisely. For instance, don\u2019t reuse usernames across platforms, and use different email aliases for everything. When you must reuse an identifier (like a phone number), consider “grouping” it with other appropriate use cases. For example: if you have three phone numbers at your disposal, one might be reserved for family and friends, another for your employer and work contacts, and the third for all medical providers. The more you compartmentalize and fragment your identity, the more difficult it is to string all the pieces back together to find you.'
         }
       ],
       conditionals: [
@@ -249,7 +250,7 @@ var MTM_DATA = (() => {
           id: 'financial_bank_profile',
           text: '...prevent my bank from building a profile of my spending habits.',
           adviceTitle: 'Preventing your bank from profiling you...',
-          advice: 'Limit non-cash transactions and use alternative payment methods instead. Review your bank\u2019s privacy policy and opt out of data sharing if possible.'
+          advice: 'Limit non-cash transactions and use alternative payment methods instead. Review your bank\u2019s privacy policy and opt out of data sharing if possible.',
         },
         {
           id: 'financial_identity_theft',

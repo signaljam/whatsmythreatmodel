@@ -19,7 +19,7 @@
     const SHORT = {
         physical: 'Physical',
         digital: 'Digital',
-        communications: 'Messages',
+        communications: 'Communications',
         financial: 'Financial',
         brokers: 'Brokers',
         gov: 'Government',
