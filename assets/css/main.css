@@ -192,7 +192,7 @@ body {
   transition: color 0.15s ease;
 }
 .site-nav a:hover {
-  color: var(--text);
+  color: var(--acc-a);
 }
 .site-nav a[aria-current="page"] {
   color: var(--acc-b);
@@ -2086,17 +2086,18 @@ main {
 .mini h3 {
   font-size: 1rem;
   margin-bottom: 0.4rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  padding-left: 0.9rem;
+  text-indent: -0.9rem;
 }
 .mini h3::before {
   content: "";
+  display: inline-block;
   width: 0.5em;
   height: 0.5em;
   border-radius: 50%;
   background: var(--grad);
-  flex-shrink: 0;
+  margin-right: 0.4rem;
+  vertical-align: 0.1em;
 }
 .mini p {
   color: var(--muted);
