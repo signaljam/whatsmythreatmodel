@@ -1413,17 +1413,18 @@
    * Passwords & 2FA is the universal baseline. */
   function toolGroupsFor(R, ACT) {
     const ACTION_TO_GROUPS = {
-      'pw-migrate':    ['passwords'],
-      'twofa':         ['passwords'],
-      'vpn':           ['vpns'],
-      'dns':           ['vpns'],
-      'aliases':       ['identity'],
-      'browser':       ['browsers'],
-      'search':        ['browsers'],
-      'mobile-os':     ['os'],
-      'virtual-cards': ['payments'],
-      'cloud':         ['cloud'],
-      'maps':          ['maps']
+      'pw-migrate':       ['passwords'],
+      'twofa':            ['passwords'],
+      'vpn':              ['vpns'],
+      'dns':              ['vpns'],
+      'aliases':          ['identity'],
+      'browser':          ['browsers'],
+      'search':           ['browsers'],
+      'mobile-os':        ['os'],
+      'virtual-cards':    ['payments'],
+      'storage':          ['storage'],
+      'flag-journalist':  ['storage'],
+      'maps':             ['maps']
     };
     const surfaced = new Set(['passwords']);
     if (ACT) {
