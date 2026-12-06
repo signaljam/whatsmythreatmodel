@@ -287,7 +287,6 @@ html.nav-locked, body.nav-locked { overflow: hidden; }
 }
 .btn:hover:not(:disabled) {
   transform: scale(1.03);
-  filter: none;
 }
 .btn:active:not(:disabled) {
      transform: scale(0.97);

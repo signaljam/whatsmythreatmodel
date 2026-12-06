@@ -54,19 +54,19 @@ var MTM_DATA = (() => {
         id: 'journalist',
         text: 'I report on or expose wrongdoing by governments, corporations, or powerful people.',
         riskFloor: 'strict',
-        advice: 'Your exposure runs through your sources and your materials: assume both are targets. Sources: Signal with disappearing messages as the default channel, no cloud backup of those conversations, and never metadata-linking a source (calling them via identifiable channels before switching to secure ones leaks the association anyway). Materials: an encrypted volume (VeraCrypt, or an E2EE provider) with the key held by you alone, and legal-aware storage — where your notes live determines whether they\u2019re shielded. Devices at borders: the seizure-scenario habits apply. If you\u2019re blowing the whistle rather than covering wrongdoing: lawyers first, do not investigate from work devices, and know employer-monitoring norms (your work laptop belongs to them in fact if not law).'
+        advice: 'Journalists and whistleblowers routinely face extraordinary pressure when reporting on powerful entities and events. In March 2026, Reporters Without Borders published an article detailing various pressure campaigns against journalists and their loved ones. As a result, not only are you at risk, but the people around you are, too. For starters, insist on using secure channels of communication with sources and journalists. This policy would be wise to extend to your friends and family as much as possible. When storing sensitive material, do so with caution and redundancy at every stage. Some tools and techniques to consider include but are not limited to: hidden, encrypted volumes (like VeraCrypt); anonymous cell service, and your phone left behind or kept in a quality faraday bag; a security- and privacy-first mobile operating system like GrapheneOS; end-to-end encrypted communications services (open source and limited metadata collection); hardware keys and strong forms of second factor authentication; and much more. It would also be wise to have legal counsel nearby for planning out high-risk scenarios and contingencies.'
       },
       {
         id: 'public_figure',
         text: 'I am a public figure (politician, celebrity, influencer, corporate executive, etc.).',
         riskFloor: 'moderate',
-        advice: 'Visibility makes you a cloning, impersonation, and location target regardless of your opinions about privacy. Minimum posture: verified/official channels declared prominently, so impersonators are contradicted on sight; address-protection as routine (the Data Brokers address-removal advice is mandatory for you, not optional); a public-facing contact alias rather than your real channels; and the verification safe-word protocol from the Social Exposure section — your family is the attack surface for voice-clone scams claiming to be you. Consider a security review if threats have arrived: public-figure risk escalation follows visible controversy, not a schedule.'
+        advice: 'Your public visibility makes you an attractive target for cloning, impersonation, and harassment regardless of your opinions about privacy. List your official channels in multiple places so that contact tampering is harder to achieve. Artificial Intelligence can very easily clone your likeness and voice with just a few seconds of source material; therefore, creating a safe word or phrase may be prudent so that your contacts can know they are actually speaking to you, not an imposter. Exercise caution about what you post; it is extraordinarily simple to find your location based on what might seem like a nondescript image, video, or text. On that note, consider finding and scrubbing mentions of your home address from people finder sites and other data brokers. Manual opt outs are cheaper but require more work; some services can perform data removal on your behalf for a fee. Keep in mind that your family and other loved ones may be seen as a viable way to reach you, too. In extreme cases, you may need to relocate and have your high-value assets (like home and vehicle) placed in the name of a trust or company to limit exposure, if possible.'
       },
       {
         id: 'other',
         text: 'Some other situation draws heavy scrutiny to me.',
         riskFloor: 'moderate',
-        advice: 'We can\u2019t know your specifics, so here\u2019s the framework: define who\u2019s scrutinizing and what they\u2019d do with what they find — then work backwards. Almost every high-scrutiny situation is served by the same core: compartmentalize identities, encrypt what matters, minimize what\u2019s collected about you in the first place, and keep recovery pathways (the "forgot password" flows) locked down, since those bypass everything else. Your category results are tailored to your stated values — read the ones you scored low with the extra skepticism an elevated-risk situation deserves.'
+        advice: 'No matter the scenario, if you are being (or at risk of being) scrutinized, much of the guidance and the relevant tools remain the same. First, identify who is watching you and what they can do if they find you, or information about you. Then, make a plan to mitigate those risks and reduce the likelihood and severity of that scenario. In most cases, do the following at minimum: limit the information you disclose about yourself; if you must disclose some, lean on alias information if possible; compartmentalize your identity by using unique usernames and other identifiers (emails, phone numbers, etc.) as much as possible; secure all your accounts with strong credentials and two factor authentication; close down old accounts and poison them with fake information, if possible; produce disinformation about your location and activities where possible and legal. Formal legal counsel may be worth considering.'
       },
       {
         id: 'none',
@@ -94,7 +94,7 @@ var MTM_DATA = (() => {
           id: 'physical_documents',
           text: '...protect my identity documents (passport, driver\u2019s license, etc.) from being stolen or misused.',
           adviceTitle: 'Protecting sensitive identity documents...',
-          advice: 'Only keep what you need with you. Wherever possible, decline to allow non-government parties to make copies of or scan your ID (stores that sell alcohol, tobacco, and marijuana; for returns at retailers; activating mobile phone service, etc.). Sensitive documents like bank statements, tax information, and health records should be securely shredded, not thrown away with landfill waste.'
+          advice: 'Only keep what you need with you. Wherever possible, decline to allow non-government entities to make copies of or scan your ID (stores that sell alcohol, tobacco, and marijuana; for returns at retailers; activating mobile phone service, etc.). Sensitive documents like bank statements, tax information, and health records should be securely shredded, not thrown away with landfill waste.'
         },
         {
           id: 'physical_cards',
@@ -665,7 +665,7 @@ var MTM_DATA = (() => {
       url: 'https://comaps.org/'
     },
     {
-      id: 'cloud', tier: 'soon', group: 'profile', serves: ['digital', 'health'],
+      id: 'storage', tier: 'soon', group: 'profile', serves: ['digital', 'health'],
       title: 'Move sensitive files to encrypted cloud storage',
       detail: 'Filen and Proton Drive are both end-to-end encrypted — pick by ecosystem preference (Filen for cheap bulk storage, Proton for the suite integration).',
       url: 'https://filen.io/'
@@ -727,7 +727,7 @@ var MTM_DATA = (() => {
     { id: 'os',            name: 'Alternative OS' },
     { id: 'payments',      name: 'Payments' },
     { id: 'identity',      name: 'Identity & Aliases' },
-    { id: 'cloud',         name: 'Cloud Storage/Files' },
+    { id: 'storage',       name: 'Cloud & Storage' },
     { id: 'maps',          name: 'Maps' }
   ];
 
@@ -735,133 +735,153 @@ var MTM_DATA = (() => {
     /* ---- Communications ---- */
     {
       id: 'signal', group: 'communications', name: 'Signal', icon: 'signal-icon.png',
-      blurb: 'End-to-end encrypted messaging and calls — the default recommendation.',
-      url: 'https://signal.org/download/'
+      blurb: 'Widely regarded as the gold standard in end-to-end encrypted messaging and calls. Free to use. Usually requires a phone number to register.',
+      url: 'https://signal.org/'
     },
     {
-      id: 'protonmail', group: 'communications', name: 'Proton Mail', icon: 'protonmail-icon.svg',
-      blurb: 'Encrypted email with a full productivity suite.',
+      id: 'protonmail', group: 'communications', name: 'Proton Mail', icon: 'proton-mail-icon.svg',
+      blurb: 'End-to-end encrypted email with a free tier, and a full productivity suite (Calendar, Drive, Docs, VPN, and more). Hosted in Europe.',
       url: 'https://proton.me/mail/'
     },
     {
       id: 'tuta', group: 'communications', name: 'Tuta', icon: 'tuta-icon.png',
-      blurb: 'Encrypted email with unlimited aliases on paid plans.',
+      blurb: 'End-to-end encrypted email, calendar and drive storage. European hosted. Popular alternative to Proton with different features.',
       url: 'https://tuta.com/'
     },
 
     /* ---- Passwords & 2FA ---- */
     {
       id: 'bitwarden', group: 'passwords', name: 'Bitwarden', icon: 'bitwarden-pass-icon.png',
-      blurb: 'Open-source password manager with free cross-device sync.',
+      blurb: 'Open source password manager with cross-device sync. Free plan available, some features require annual subscription.',
       url: 'https://bitwarden.com/'
     },
     {
       id: 'twofas', group: 'passwords', name: '2FAS', icon: '2fas-icon.png',
-      blurb: 'Free, simple authenticator app for two-factor codes.',
+      blurb: 'Free, open source authenticator app for iOS and Android with browser extensions.',
       url: 'https://2fas.com/'
     },
     {
       id: 'bwauth', group: 'passwords', name: 'Bitwarden Authenticator', icon: 'bitwarden-auth-icon.png',
-      blurb: 'TOTP codes from the Bitwarden ecosystem, if you already live there.',
-      url: 'https://bitwarden.com/download/#bitwarden-authenticator'
+      blurb: 'A "sister app" to Bitwarden\u2019s password manager for second factor codes.',
+      url: 'https://bitwarden.com/products/authenticator/'
     },
 
     /* ---- Browsers & Search ---- */
     {
       id: 'firefox', group: 'browsers', name: 'Firefox', icon: 'firefox-icon.png',
-      blurb: 'Pair with uBlock Origin for the strongest mainstream browser privacy.',
-      url: 'https://www.mozilla.org/firefox/'
+      blurb: 'A long running, battletested browser with robust privacy and security features. Install uBlock Origin extension for best results.',
+      url: 'https://www.firefox.com/'
     },
     {
       id: 'brave', group: 'browsers', name: 'Brave', icon: 'brave-icon.png',
-      blurb: 'Chromium-based alternative with built-in blocking, if you prefer that engine.',
+      blurb: 'A solid choice if you prefer Google Chrome.',
       url: 'https://brave.com/'
     },
     {
       id: 'tor', group: 'browsers', name: 'Tor Browser', icon: 'tor-icon.png',
-      blurb: 'Anonymized browsing for when privacy must not depend on trust at all.',
-      url: 'https://www.torproject.org/download/'
+      blurb: 'Specialized browser for anonymous browsing, as well as access to deep and dark web sites. Routes traffic through the Tor Network (multiple relays), providing extra anonymity.',
+      url: 'https://www.torproject.org/'
     },
     {
       id: 'ddg', group: 'browsers', name: 'DuckDuckGo', icon: 'duckduckgo-icon.png',
-      blurb: 'Search that doesn\u2019t profile you; Startpage is a solid alternative.',
+      blurb: 'Privacy-respecting search engine with modern features like images, maps, business reviews, AI assistance, and more.',
       url: 'https://duckduckgo.com/'
+    },
+    {
+      id: 'startpage', group: 'browsers', name: 'Startpage', icon: 'startpage-icon.png',
+      blurb: 'Private search engine that proxies Google Search results and includes multiple, modern features.',
+      url: 'https://www.startpage.com/'
     },
 
     /* ---- VPNs & DNS ---- */
     {
       id: 'mullvad', group: 'vpns', name: 'Mullvad VPN', icon: 'mullvad-icon.png',
-      blurb: 'Audited, no-log VPN that accepts cash — the pick for untrusted networks.',
+      blurb: 'Respected VPN provider with no-logs policy. €5/month for 5 devices.',
       url: 'https://mullvad.net/'
     },
     {
+      id: 'ivpn', group: 'vpns', name: 'IVPN', icon: 'ivpn-icon.png',
+      blurb: 'Respected VPN provider with no-logs policy. €5/month for 5 devices.',
+      url: 'https://ivpn.net/'
+    },
+    {
       id: 'nextdns', group: 'vpns', name: 'NextDNS', icon: 'nextdns-icon.png',
-      blurb: 'Blocks trackers and malware at the network level, with visible logs.',
+      blurb: 'Highly configurable DNS resolver with options to filter out ads, tracking, malware, and other undesirables. Free plan available includes up to 300k DNS queries.',
       url: 'https://nextdns.io/'
     },
     {
       id: 'controld', group: 'vpns', name: 'Control D', icon: 'controld-icon.png',
-      blurb: 'Resolver alternative to NextDNS with strong filtering options.',
+      blurb: 'DNS Resolver with strong filtering options.',
       url: 'https://controld.com/'
     },
 
     /* ---- Alternative OS ---- */
     {
       id: 'grapheneos', group: 'os', name: 'GrapheneOS', icon: 'grapheneos-icon.png',
-      blurb: 'Hardened Android for Pixel phones — the strongest mobile option.',
+      blurb: 'Security-hardened version of Android for Pixel phones. No embedded Google services.',
       url: 'https://grapheneos.org/'
     },
 
     /* ---- Payments ---- */
     {
-      id: 'privacycom', group: 'payments', name: 'Privacy.com', icon: 'privacycom-icon.png',
-      blurb: 'Virtual, merchant-locked cards that cap fraud damage (US, SSN required).',
-      url: 'https://privacy.com/'
-    },
-    {
       id: 'halocard', group: 'payments', name: 'HaloCard', icon: 'halocard-icon.png',
-      blurb: 'Virtual cards for international users.',
+      blurb: 'Virtual US-based Visa credit cards available for over 120+ countries. Configurable spend limits, physical alias card, and other features available.',
       url: 'https://halocard.co/'
+    },    
+    {
+      id: 'privacycom', group: 'payments', name: 'Privacy.com', icon: 'privacycom-icon.png',
+      blurb: 'Virtual cards that can lock to merchants, offer cashback, and more. Only available to US residents with a Social Security Number or other tax ID number.',
+      url: 'https://privacy.com/'
     },
 
     /* ---- Identity & Aliases ---- */
     {
       id: 'simplelogin', group: 'identity', name: 'SimpleLogin', icon: 'simplelogin-icon.png',
-      blurb: 'Unlimited email aliases on a free tier; burn one when spam starts.',
+      blurb: 'Create email aliases on the fly. Easily integrates with your browser, and works with Proton and Bitwarden, too.',
       url: 'https://simplelogin.io/'
     },
     {
       id: 'addyio', group: 'identity', name: 'Addy.io', icon: 'addyio-icon.png',
-      blurb: 'Email aliasing with a generous free tier; SimpleLogin\u2019s closest alternative.',
+      blurb: 'Another solid option for using email aliases. Supports shared, unique, and custom domain aliases.',
       url: 'https://addy.io/'
     },
     {
       id: 'mysudo', group: 'identity', name: 'MySudo', icon: 'mysudo-icon.png',
-      blurb: 'Aliases for phone numbers, email, and more — a full identity firewall.',
+      blurb: 'Easily compartmentalize your identity with up to nine phone numbers, emails, and virtual cards. Available in select countries.',
       url: 'https://mysudo.com/'
     },
 
-    /* ---- Cloud Storage/Files ---- */
+    /* ---- Cloud & Storage ---- */
     {
-      id: 'filen', group: 'cloud', name: 'Filen', icon: 'filen-icon.png',
-      blurb: 'End-to-end encrypted cloud storage, cheap for bulk space.',
+      id: 'filen', group: 'storage', name: 'Filen', icon: 'filen-icon.png',
+      blurb: 'End-to-end encrypted cloud storage, file sharing, and online docs.',
       url: 'https://filen.io/'
+    },
+    {
+      id: 'protondrive', group: 'storage', name: 'Proton Drive', icon: 'proton-drive-icon.png',
+      blurb: 'End-to-end encrypted cloud storage and sync. Works seamlessly with other Proton products.',
+      url: 'https://proton.me/drive'
+    },
+    {
+      id: 'veracrypt', group: 'storage', name: 'VeraCrypt', icon: 'veracrypt-icon.png',
+      blurb: 'Create (and optionally hide) encrypted storage volumes with plausible deniability. A must for highly sensitive data in high-risk situations.',
+      url: 'https://veracrypt.io/en/Home.html'
     },
 
     /* ---- Maps ---- */
     {
       id: 'comaps', group: 'maps', name: 'CoMaps', icon: 'comaps-icon.png',
-      blurb: 'Offline-first maps with no tracking — the Organic Maps community fork.',
+      blurb: 'Privacy-first maps app with turn-by-turn navigation, offline maps, and OpenStreetMap editing support.',
       url: 'https://comaps.org/'
     },
     {
       id: 'magicearth', group: 'maps', name: 'Magic Earth', icon: 'magicearth-icon.png',
-      blurb: 'Turn-by-turn maps that don\u2019t build a profile of where you go.',
+      blurb: 'Maps and navigation app with real-time traffic status.',
       url: 'https://www.magicearth.com/'
     },
     {
       id: 'vela', group: 'maps', name: 'Vela', icon: 'vela-icon.svg',
-      blurb: 'Newer privacy-focused maps option.',
+      blurb: 'Leverages Google Maps data sources and routing while limiting what Google receives (with option to turn off altogether).',
       url: 'https://velamaps.org/'
     }
   ];
