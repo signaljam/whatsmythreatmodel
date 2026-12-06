@@ -35,3 +35,13 @@ const headerHTML = `
 </header>`;
 
 document.body.insertAdjacentHTML('afterbegin', headerHTML);
+
+/* Highlight the current page's nav link */
+const path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "");
+for (const a of document.querySelectorAll('.site-nav a[href]')) {
+  const href = a.getAttribute('href');
+  const target = '/' + href.replace(/^\.\//, '').replace(/\.html$/, '');
+  if (path && (path === target || path.endsWith(target))) {
+    a.setAttribute('aria-current', 'page');
+  }
+}
