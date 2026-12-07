@@ -11,7 +11,8 @@ function closeNav() {
     nt?.setAttribute('aria-label', 'Open menu');
     document.documentElement.classList.remove('nav-locked');
     document.body.classList.remove('nav-locked');
-  }, 260);
+    document.documentElement.classList.remove('menu-open');
+}, 260);
 }
 
 nt?.addEventListener('click', () => {
@@ -20,6 +21,7 @@ nt?.addEventListener('click', () => {
   nt.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   document.documentElement.classList.toggle('nav-locked', open);
   document.body.classList.toggle('nav-locked', open);
+  document.documentElement.classList.toggle('menu-open', open);   // ← add this line
 });
 
 document.querySelector('.nav-close')?.addEventListener('click', closeNav);
