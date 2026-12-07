@@ -945,7 +945,7 @@
 
     /* key categories tile */
     const allRelaxed = R.categories.every(c => c.tier === 'relaxed');
-    const key = tile('tile-keycats', el('h3', null, 'What matters most to you'));
+    const key = tile('tile-keycats', el('h3', 'tc-name', 'What matters most to you'));
     if (allRelaxed) {
       key.appendChild(el('p', 'kc-note',
         'All your categories scored low. There is still wisdom in ' +
@@ -1445,10 +1445,19 @@
 
   /* Recommended tools browser. Groups unlock three ways:
    * action steps (ACT), Communications via its category tier, and
-   * Passwords & 2FA as the universal baseline. */
+   * Passwords & 2FA as the universal baseline.
+   * Within each group, tools are ordered by badge: our picks first,
+   * then alternatives, then consider; ties keep their survey-data
+   * order. Untagged tools sort last. */
   function buildToolsBody(R, ACT) {
     const TOOLS  = DATA.TOOLS  || [];
     const GROUPS = DATA.TOOL_GROUPS || [];
+    const BADGE_TEXT = {
+      pick: 'Our pick',
+      alt: 'Alternative',
+      consider: 'Consider'
+    };
+    const BADGE_RANK = { pick: 0, alt: 1, consider: 2 };
 
     const unlocked = toolGroupsFor(R, ACT);
     const showGroups = GROUPS.filter(g => unlocked.includes(g.id));
@@ -1462,25 +1471,36 @@
       nav.querySelectorAll('button').forEach(b =>
         b.classList.toggle('sel', b.dataset.group === gid));
       panel.innerHTML = '';
-      TOOLS.filter(t => t.group === gid).forEach(t => {
-        const card = el('div', 'tool-card');
-        const box = el('span', 'tool-icon');
-        const img = document.createElement('img');
-        img.src = iconURL(t);
-        img.alt = '';
-        box.appendChild(img);
-        card.appendChild(box);
-        const info = el('div', 'tool-info');
-        info.appendChild(el('h4', null, t.name));
-        if (t.blurb) info.appendChild(el('p', 'tool-blurb', t.blurb));
-        const lk = el('a', 'tool-link', 'Download');
-        lk.href = t.url;
-        lk.target = '_blank';
-        lk.rel = 'noopener noreferrer';
-        info.appendChild(lk);
-        card.appendChild(info);
-        panel.appendChild(card);
-      });
+      TOOLS
+        .filter(t => t.group === gid)
+        .slice()
+        .sort((a, b) =>
+          (BADGE_RANK[a.badge] ?? 3) - (BADGE_RANK[b.badge] ?? 3))
+        .forEach(t => {
+          const card = el('div', 'tool-card');
+          const box = el('span', 'tool-icon');
+          const img = document.createElement('img');
+          img.src = iconURL(t);
+          img.alt = '';
+          box.appendChild(img);
+          card.appendChild(box);
+          const info = el('div', 'tool-info');
+          const nameRow = el('div', 'tool-name-row');
+          nameRow.appendChild(el('h4', null, t.name));
+          if (t.badge) {
+            nameRow.appendChild(el('span', 'tool-badge ' + t.badge,
+              BADGE_TEXT[t.badge] || ''));
+          }
+          info.appendChild(nameRow);
+          if (t.blurb) info.appendChild(el('p', 'tool-blurb', t.blurb));
+          const lk = el('a', 'tool-link', 'Download');
+          lk.href = t.url;
+          lk.target = '_blank';
+          lk.rel = 'noopener noreferrer';
+          info.appendChild(lk);
+          card.appendChild(info);
+          panel.appendChild(card);
+        });
     };
 
     showGroups.forEach(g => {

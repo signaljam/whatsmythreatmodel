@@ -1608,6 +1608,36 @@ h3.brand span {
 .tool-link:hover {
   text-decoration: underline;
 }
+.tool-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.tool-badge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.tool-badge.pick {
+  color: var(--tier-green);
+  border: 1px solid var(--tier-green);
+  background: rgba(52, 211, 153, 0.08);
+}
+.tool-badge.alt {
+  color: var(--muted);
+  border: 1px solid var(--border);      /* adjust to your border variable */
+  background: rgba(148, 163, 184, 0.06);
+}
+.tool-badge.consider {
+  color: var(--tier-amber);
+  border: 1px solid var(--tier-amber);
+  background: rgba(251, 191, 36, 0.08);
+}
 
 
 /* --------------------------- Compare modal --------------------------- */
@@ -3042,7 +3072,14 @@ main {
 
 /* ---- Narrow: header + minis ---- */
 @media (max-width: 40rem) {
-  .site-header { padding: 1rem 1.1rem; position: sticky; top: 0; z-index: 10; }
+  site-header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding: 1rem 1.1rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
   .site-header .site-brand { font-size: 1.2rem; gap: 0.45rem; }
   .site-header .logo { width: 3rem; height: 3rem; }
   .site-nav { gap: 0.9rem; }

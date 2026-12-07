@@ -583,137 +583,115 @@ var MTM_DATA = (() => {
      the results page surfaces actions whose `serves` categories ran strict
      (now), moderate (soon), or relaxed (later), deduped by id. */
   const ACTIONS = [
-    /* ---- now tier ---- */
     {
       id: 'signal', tier: 'now', group: 'comms', serves: ['communications'],
       minTier: 'moderate',
       title: 'Move your messaging to Signal',
-      detail: 'End-to-end encrypted by default, free and open source. Neither Signal nor your carrier can read your messages.',
-      url: 'https://signal.org/download/'
+      detail: 'All chats are end-to-end encrypted. Free to use, rich and modern features.',
     },
     {
       id: 'pw-migrate', tier: 'now', group: 'accounts', serves: ['digital', 'financial'],
       title: 'Migrate your logins into a password manager',
-      detail: 'Install it, import or save credentials as you sign in, and change passwords opportunistically — prioritizing email, banking, and old reused passwords. It\u2019s a task, not a chore: chip away at it.',
-      url: 'https://bitwarden.com/'
+      detail: 'Import or save credentials as you sign in, and change passwords that aren\u2019t strong.',
     },
     {
       id: 'twofa', tier: 'now', group: 'accounts', serves: ['digital', 'financial'],
       title: 'Turn on two-factor authentication',
-      detail: 'Use an authenticator app like 2FAS, or your password manager\u2019s built-in TOTP — not SMS. Start with email, banking, and social accounts.',
-      url: 'https://2fas.com/'
+      detail: 'Use an authenticator app, or your password manager\u2019s built-in TOTP, or a hardware key. Avoid SMS and email if possible.',
     },
     {
       id: 'updates', tier: 'now', group: 'accounts', serves: ['digital', 'physical'],
-      title: 'Enable automatic updates everywhere',
-      detail: 'Phone, computer, browser. Most attacks ride on known, already-patched holes.',
-      url: null
+      title: 'Enable automatic updates on your devices, operating systems, and apps.',
+      detail: 'Updates often contain important patches for security vulnerabilities.',
     },
     {
       id: 'screen-lock', tier: 'now', group: 'accounts', serves: ['physical'],
       title: 'Set a strong screen lock',
       detail: 'A 6+ digit PIN or biometrics on every device. It\u2019s the cheapest protection you\u2019ll ever buy.',
-      url: null
     },
     {
       id: 'credit-freeze', tier: 'now', group: 'financial', serves: ['financial'],
       title: 'Freeze your credit',
-      detail: 'Free with each bureau where available; availability depends on jurisdiction (US: all three bureaus; Canada: only Quebec at present). Blocks new accounts being opened in your name.',
-      url: null
+      detail: 'Check if your credit bureaus allow a credit freeze. This prevents anyone (including you) from opening new lines of credit until the freeze is removed.',
     },
     {
       id: 'virtual-cards', tier: 'now', group: 'financial', serves: ['financial'],
       title: 'Use virtual cards for online payments',
-      detail: 'Single-use or merchant-locked card numbers limit fraud damage. Privacy.com (US residents, SSN required) or HaloCard (international).',
-      url: 'https://privacy.com/'
+      detail: 'Limit fraud opportunities by using virtual cards which don\u2019t directly touch your bank account.',
     },
     {
       id: 'bank-alerts', tier: 'now', group: 'financial', serves: ['financial'],
       title: 'Turn on transaction alerts',
       detail: 'Push notifications for every charge. The cheapest fraud detector you will ever have.',
-      url: null
     },
 
     /* ---- soon tier ---- */
     {
       id: 'vpn', tier: 'soon', group: 'browsing', serves: ['government', 'brokers', 'digital'],
       title: 'Use a reputable VPN on untrusted networks',
-      detail: 'Mullvad is the pick (accepts cash, audited, no logs). Proton VPN and IVPN are solid alternatives. Skip free VPNs you\u2019ve never heard of.',
-      url: 'https://mullvad.net/'
+      detail: 'VPNs route your internet traffic through their servers instead, which hides your browsing from your internet service provider.',
     },
     {
       id: 'aliases', tier: 'soon', group: 'identity', serves: ['brokers', 'social'],
-      title: 'Route sign-ups through email aliases',
-      detail: 'SimpleLogin gives unlimited aliases on a free tier; Addy.io and DuckDuckGo Email Protection are good alternatives. Burn an alias when spam starts.',
-      url: 'https://simplelogin.io/'
+      title: 'Use email aliases instead of your actual email',
+      detail: 'Aliases are created on the fly and route to your real inbox, allowing you to hide your email address from data brokers and easily shut down spam.',
     },
     {
       id: 'dns', tier: 'soon', group: 'browsing', serves: ['digital', 'brokers'],
       title: 'Switch to a privacy-respecting DNS',
-      detail: 'NextDNS blocks trackers and malware at the network level and shows you what it\u2019s blocking. Quad9 and Control-D are alternatives.',
-      url: 'https://nextdns.io/'
+      detail: 'Internet service providers can track you through DNS lookups. A private DNS resolver solves this, and most can filter out ads, trackers, and malware, too.',
     },
     {
       id: 'broker-optout', tier: 'soon', group: 'profile', serves: ['brokers'],
       title: 'Opt out of data broker listings',
-      detail: 'Manual opt-outs with the major brokers are free but laborious. Paid services (EasyOptOuts, Incogni) automate it for a few dollars a month — either way, expect re-listings and repeat sweeps.',
-      url: null
+      detail: 'Manual opt-outs with the major brokers are free but tedious. Paid services (EasyOptOuts, Incogni, etc.) automate it for a fee, but you give a new entity your information, too. Weigh your options, and check people finders for relisting regularly.',
     },
     {
       id: 'maps', tier: 'soon', group: 'profile', serves: ['digital', 'social'],
-      title: 'Replace Google Maps with a private maps app',
-      detail: 'CoMaps (the Organic Maps community fork) and Magic Earth work offline and don\u2019t track you. Vela is a newer alternative.',
-      url: 'https://comaps.org/'
+      title: 'Replace Google/Apple Maps with a private maps app',
+      detail: 'CoMaps, Magic Earth, and some others work offline and don\u2019t need an account or track you.',
     },
     {
       id: 'storage', tier: 'soon', group: 'profile', serves: ['digital', 'health'],
-      title: 'Move sensitive files to encrypted cloud storage',
-      detail: 'Filen and Proton Drive are both end-to-end encrypted — pick by ecosystem preference (Filen for cheap bulk storage, Proton for the suite integration).',
-      url: 'https://filen.io/'
+      title: 'Back your data up to a trustworthy cloud provider, and have a local copy, too',
+      detail: 'Use a privacy-respecting cloud provider that encrypts your files end-to-end. Avoid the mainstream options like Google Drive, Dropbox, etc.',
     },
     {
       id: 'health-portal', tier: 'soon', group: 'accounts', serves: ['health'],
       title: 'Harden your health portal accounts',
-      detail: 'Unique password, app-based 2FA, and review notification settings. Health portals are identity goldmines and rarely secured well.',
-      url: null
+      detail: 'Use strong credentials and 2FA, and review notification settings. Health portals are identity goldmines and rarely secured well.',
     },
     {
       id: 'permissions', tier: 'soon', group: 'accounts', serves: ['digital', 'social'],
       title: 'Audit your app permissions',
-      detail: 'Location, microphone, contacts — strip everything an app doesn\u2019t demonstrably need. Repeat quarterly.',
-      url: null
+      detail: 'Location, microphone, contacts — strip everything an app doesn\u2019t reasonably need.',
     },
 
     /* ---- later tier ---- */
     {
       id: 'browser', tier: 'later', group: 'browsing', serves: ['digital', 'brokers'],
-      title: 'Switch to a privacy-first browser setup',
-      detail: 'Firefox with uBlock Origin is the baseline; hardened Brave if you prefer Chromium. Ditch default Chrome.',
-      url: 'https://www.mozilla.org/firefox/'
+      title: 'Switch to a privacy-first browser',
+      detail: 'Google Chrome and Microsoft Edge are privacy nightmares. Switch to Firefox or Brave and use the uBlock Origin extension.',
     },
     {
       id: 'search', tier: 'later', group: 'browsing', serves: ['brokers'],
       title: 'Change your default search engine',
-      detail: 'DuckDuckGo or Startpage. Small habit change, big tracking reduction.',
-      url: 'https://duckduckgo.com/'
+      detail: 'Google Search is where tracking all began. There are great privacy-respecting alternatives like DuckDuckGo or Startpage.',
     },
     {
       id: 'mobile-os', tier: 'later', group: 'accounts', serves: ['digital', 'government', 'communications'],
       title: 'Consider a privacy-focused mobile OS',
-      detail: 'GrapheneOS (Pixel only) is the strongest option; CalyxOS is the gentler middle path. If a degoogled phone isn\u2019t feasible, iOS with lockdown settings is the mainstream ceiling.',
-      url: 'https://grapheneos.org/'
+      detail: 'A "de-Googled" Android operating system, like GrapheneOS, is a huge privacy upgrade. CalyxOS is another option. If you have an iOS device, harden the privacy settings as much as possible.',
     },
     {
       id: 'desktop-os', tier: 'later', group: 'accounts', serves: ['digital', 'brokers'],
       title: 'Try Linux on the desktop',
-      detail: 'Linux Mint or Fedora are friendly starting points. Big change — do it when motivated, maybe on a spare machine first.',
-      url: null
+      detail: 'Windows is notorious for privacy invasions and almost impossible to fully eliminate. macOS is a slightly better option. For the best privacy, Linux is the way to go. Beginner-friendly versions, like Linux Mint and Pop!_OS, can be easily installed on almost any modern laptop (except Apple Silicon laptops, which has more limited options).',
     },
     {
       id: 'records-request', tier: 'later', group: 'profile', serves: ['health', 'government'],
       title: 'Request your records and see what\u2019s out there',
-      detail: 'Access requests (medical records, police checks where law allows) show what institutions hold on you — and what needs correcting.',
-      url: null
+      detail: 'Access requests (medical records, credit and consumer reports, police checks where law allows, etc.) show what institutions know about you. If your jurisdiction allows, request for data correction or deletion.',
     }
   ];
 
@@ -735,154 +713,154 @@ var MTM_DATA = (() => {
   const TOOLS = [
     /* ---- Communications ---- */
     {
-      id: 'signal', group: 'communications', name: 'Signal', icon: 'signal-icon.png',
-      blurb: 'Widely regarded as the gold standard in end-to-end encrypted messaging and calls. Free to use. Usually requires a phone number to register.',
+      id: 'signal', group: 'communications', name: 'Signal', icon: 'signal-icon.png', badge: 'pick',
+      blurb: 'The gold standard in end-to-end encrypted messaging and calls. Free to use.',
       url: 'https://signal.org/'
     },
     {
-      id: 'protonmail', group: 'communications', name: 'Proton Mail', icon: 'proton-mail-icon.svg',
-      blurb: 'End-to-end encrypted email with a free tier, and a full productivity suite (Calendar, Drive, Docs, VPN, and more). Hosted in Europe.',
+      id: 'protonmail', group: 'communications', name: 'Proton Mail', icon: 'proton-mail-icon.svg', badge: 'pick',
+      blurb: 'End-to-end encrypted email with a full productivity suite. Hosted in Europe.',
       url: 'https://proton.me/mail/'
     },
     {
-      id: 'tuta', group: 'communications', name: 'Tuta', icon: 'tuta-icon.png',
-      blurb: 'End-to-end encrypted email, calendar and drive storage. European hosted. Popular alternative to Proton with different features.',
+      id: 'tuta', group: 'communications', name: 'Tuta', icon: 'tuta-icon.png', badge: 'alt',
+      blurb: 'End-to-end encrypted email, calendar and drive storage. European hosted.',
       url: 'https://tuta.com/'
     },
 
     /* ---- Passwords & 2FA ---- */
     {
-      id: 'bitwarden', group: 'passwords', name: 'Bitwarden', icon: 'bitwarden-pass-icon.png',
-      blurb: 'Open source password manager with cross-device sync. Free plan available, some features require annual subscription.',
+      id: 'bitwarden', group: 'passwords', name: 'Bitwarden', icon: 'bitwarden-pass-icon.png', badge: 'pick',
+      blurb: 'Open source password manager with cross-device sync.',
       url: 'https://bitwarden.com/'
     },
     {
-      id: 'twofas', group: 'passwords', name: '2FAS', icon: '2fas-icon.png',
-      blurb: 'Free, open source authenticator app for iOS and Android with browser extensions.',
+      id: 'twofas', group: 'passwords', name: '2FAS', icon: '2fas-icon.png', badge: 'alt',
+      blurb: 'Free, cross-platform authenticator app.',
       url: 'https://2fas.com/'
     },
     {
-      id: 'bwauth', group: 'passwords', name: 'Bitwarden Authenticator', icon: 'bitwarden-auth-icon.png',
+      id: 'bwauth', group: 'passwords', name: 'Bitwarden Authenticator', icon: 'bitwarden-auth-icon.png', badge: 'pick',
       blurb: 'A "sister app" to Bitwarden\u2019s password manager for second factor codes.',
       url: 'https://bitwarden.com/products/authenticator/'
     },
 
     /* ---- Browsers & Search ---- */
     {
-      id: 'firefox', group: 'browsers', name: 'Firefox', icon: 'firefox-icon.png',
-      blurb: 'A long running, battletested browser with robust privacy and security features. Install uBlock Origin extension for best results.',
+      id: 'firefox', group: 'browsers', name: 'Firefox', icon: 'firefox-icon.png', badge: 'pick',
+      blurb: 'A trustworthy browser with robust privacy and security features. Install uBlock Origin extension for best results.',
       url: 'https://www.firefox.com/'
     },
     {
-      id: 'brave', group: 'browsers', name: 'Brave', icon: 'brave-icon.png',
-      blurb: 'A solid choice if you prefer Google Chrome.',
+      id: 'brave', group: 'browsers', name: 'Brave', icon: 'brave-icon.png', badge: 'alt',
+      blurb: 'A solid choice if you want something that feels like Google Chrome.',
       url: 'https://brave.com/'
     },
     {
-      id: 'tor', group: 'browsers', name: 'Tor Browser', icon: 'tor-icon.png',
-      blurb: 'Specialized browser for anonymous browsing, as well as access to deep and dark web sites. Routes traffic through the Tor Network (multiple relays), providing extra anonymity.',
+      id: 'tor', group: 'browsers', name: 'Tor Browser', icon: 'tor-icon.png', badge: 'consider',
+      blurb: 'Specialized browser for anonymous browsing, as well as access to deep and dark web sites.',
       url: 'https://www.torproject.org/'
     },
     {
-      id: 'ddg', group: 'browsers', name: 'DuckDuckGo', icon: 'duckduckgo-icon.png',
-      blurb: 'Privacy-respecting search engine with modern features like images, maps, business reviews, AI assistance, and more.',
+      id: 'ddg', group: 'browsers', name: 'DuckDuckGo', icon: 'duckduckgo-icon.png', badge: 'pick',
+      blurb: 'No-tracking search engine with modern features like images, maps, business reviews, AI assistance, and more.',
       url: 'https://duckduckgo.com/'
     },
     {
-      id: 'startpage', group: 'browsers', name: 'Startpage', icon: 'startpage-icon.png',
-      blurb: 'Private search engine that proxies Google Search results and includes multiple, modern features.',
+      id: 'startpage', group: 'browsers', name: 'Startpage', icon: 'startpage-icon.png', badge: 'alt',
+      blurb: 'A great choice if you like Google\u2019s search results better.',
       url: 'https://www.startpage.com/'
     },
 
     /* ---- VPNs & DNS ---- */
     {
-      id: 'mullvad', group: 'vpns', name: 'Mullvad VPN', icon: 'mullvad-icon.png',
+      id: 'mullvad', group: 'vpns', name: 'Mullvad VPN', icon: 'mullvad-icon.png', badge: 'pick',
       blurb: 'Respected VPN provider with no-logs policy. €5/month for 5 devices.',
       url: 'https://mullvad.net/'
     },
     {
-      id: 'ivpn', group: 'vpns', name: 'IVPN', icon: 'ivpn-icon.png',
+      id: 'ivpn', group: 'vpns', name: 'IVPN', icon: 'ivpn-icon.png', badge: 'alt',
       blurb: 'Respected VPN provider with no-logs policy. €5/month for 5 devices.',
       url: 'https://ivpn.net/'
     },
     {
-      id: 'nextdns', group: 'vpns', name: 'NextDNS', icon: 'nextdns-icon.png',
-      blurb: 'Highly configurable DNS resolver with options to filter out ads, tracking, malware, and other undesirables. Free plan available includes up to 300k DNS queries.',
+      id: 'nextdns', group: 'vpns', name: 'NextDNS', icon: 'nextdns-icon.png', badge: 'pick',
+      blurb: 'Highly configurable DNS resolver with options to filter out ads, tracking, malware, and other undesirables.',
       url: 'https://nextdns.io/'
     },
     {
-      id: 'controld', group: 'vpns', name: 'Control D', icon: 'controld-icon.png',
+      id: 'controld', group: 'vpns', name: 'Control D', icon: 'controld-icon.png', badge: 'alt',
       blurb: 'DNS Resolver with strong filtering options.',
       url: 'https://controld.com/'
     },
 
     /* ---- Alternative OS ---- */
     {
-      id: 'grapheneos', group: 'os', name: 'GrapheneOS', icon: 'grapheneos-icon.png',
+      id: 'grapheneos', group: 'os', name: 'GrapheneOS', icon: 'grapheneos-icon.png', badge: 'consider',
       blurb: 'Security-hardened version of Android for Pixel phones. No embedded Google services.',
       url: 'https://grapheneos.org/'
     },
 
     /* ---- Payments ---- */
     {
-      id: 'halocard', group: 'payments', name: 'HaloCard', icon: 'halocard-icon.png',
-      blurb: 'Virtual US-based Visa credit cards available for over 120+ countries. Configurable spend limits, physical alias card, and other features available.',
+      id: 'halocard', group: 'payments', name: 'Halocard', icon: 'halocard-icon.png', badge: 'pick',
+      blurb: 'Virtual US-based Visa credit cards for private spending. Available in over 120+ countries. Also has a physical card.',
       url: 'https://halocard.co/'
     },    
     {
-      id: 'privacycom', group: 'payments', name: 'Privacy.com', icon: 'privacycom-icon.png',
-      blurb: 'Virtual cards that can lock to merchants, offer cashback, and more. Only available to US residents with a Social Security Number or other tax ID number.',
+      id: 'privacycom', group: 'payments', name: 'Privacy.com', icon: 'privacycom-icon.png', badge: 'alt',
+      blurb: 'Virtual cards for private payments. Only available to US residents with a Social Security Number or other tax ID number.',
       url: 'https://privacy.com/'
     },
 
     /* ---- Identity & Aliases ---- */
     {
-      id: 'simplelogin', group: 'identity', name: 'SimpleLogin', icon: 'simplelogin-icon.png',
+      id: 'simplelogin', group: 'identity', name: 'SimpleLogin', icon: 'simplelogin-icon.png', badge: 'pick',
       blurb: 'Create email aliases on the fly. Easily integrates with your browser, and works with Proton and Bitwarden, too.',
       url: 'https://simplelogin.io/'
     },
     {
-      id: 'addyio', group: 'identity', name: 'Addy.io', icon: 'addyio-icon.png',
+      id: 'addyio', group: 'identity', name: 'Addy.io', icon: 'addyio-icon.png', badge: 'alt',
       blurb: 'Another solid option for using email aliases. Supports shared, unique, and custom domain aliases.',
       url: 'https://addy.io/'
     },
     {
-      id: 'mysudo', group: 'identity', name: 'MySudo', icon: 'mysudo-icon.png',
+      id: 'mysudo', group: 'identity', name: 'MySudo', icon: 'mysudo-icon.png', badge: 'consider',
       blurb: 'Easily compartmentalize your identity with up to nine phone numbers, emails, and virtual cards. Available in select countries.',
       url: 'https://mysudo.com/'
     },
 
     /* ---- Cloud & Storage ---- */
     {
-      id: 'filen', group: 'storage', name: 'Filen', icon: 'filen-icon.png',
+      id: 'filen', group: 'storage', name: 'Filen', icon: 'filen-icon.png', badge: 'pick',
       blurb: 'End-to-end encrypted cloud storage, file sharing, and online docs.',
       url: 'https://filen.io/'
     },
     {
-      id: 'protondrive', group: 'storage', name: 'Proton Drive', icon: 'proton-drive-icon.png',
+      id: 'protondrive', group: 'storage', name: 'Proton Drive', icon: 'proton-drive-icon.png', badge: 'alt',
       blurb: 'End-to-end encrypted cloud storage and sync. Works seamlessly with other Proton products.',
       url: 'https://proton.me/drive'
     },
     {
-      id: 'veracrypt', group: 'storage', name: 'VeraCrypt', icon: 'veracrypt-icon.png',
-      blurb: 'Create (and optionally hide) encrypted storage volumes with plausible deniability. A must for highly sensitive data in high-risk situations.',
+      id: 'veracrypt', group: 'storage', name: 'VeraCrypt', icon: 'veracrypt-icon.png', badge: 'consider',
+      blurb: 'Create (and hide) encrypted storage volumes with plausible deniability. A must for sensitive data in high-risk situations.',
       url: 'https://veracrypt.io/en/Home.html'
     },
 
     /* ---- Maps ---- */
     {
-      id: 'comaps', group: 'maps', name: 'CoMaps', icon: 'comaps-icon.png',
+      id: 'comaps', group: 'maps', name: 'CoMaps', icon: 'comaps-icon.png', badge: 'pick',
       blurb: 'Privacy-first maps app with turn-by-turn navigation, offline maps, and OpenStreetMap editing support.',
       url: 'https://comaps.org/'
     },
     {
-      id: 'magicearth', group: 'maps', name: 'Magic Earth', icon: 'magicearth-icon.png',
+      id: 'magicearth', group: 'maps', name: 'Magic Earth', icon: 'magicearth-icon.png', badge: 'alt',
       blurb: 'Maps and navigation app with real-time traffic status.',
       url: 'https://www.magicearth.com/'
     },
     {
-      id: 'vela', group: 'maps', name: 'Vela', icon: 'vela-icon.svg',
-      blurb: 'Leverages Google Maps data sources and routing while limiting what Google receives (with option to turn off altogether).',
+      id: 'vela', group: 'maps', name: 'Vela', icon: 'vela-icon.svg', badge: 'alt',
+      blurb: 'Uses Google Maps data sources and navigation while obscuring what Google can see.',
       url: 'https://velamaps.org/'
     }
   ];
